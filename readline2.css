@@ -29,7 +29,7 @@
   p{ margin: 0; }
   menu{ list-style: none; margin: 0; padding: 0; }
 
-  .wrap{ max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 24px 24px 24px; }
 
   /* masthead */
   .masthead{
@@ -38,8 +38,8 @@
     align-items: end;
     gap: 16px;
     border-bottom: 1px solid var(--rule);
-    padding-bottom: 14px;
-    margin-bottom: 22px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
   }
   .masthead .glyph{
     font-family: var(--serif); font-style: italic; font-weight: 300;
@@ -62,7 +62,7 @@
 
   /* tabs */
   nav.tabs{
-    display: flex; gap: 0; margin: 0 0 22px; border-bottom: 1px solid var(--rule);
+    display: flex; gap: 0; margin: 0 0 14px; border-bottom: 1px solid var(--rule);
   }
   nav.tabs button{
     background: transparent; border: 0; border-bottom: 2px solid transparent;
@@ -147,7 +147,7 @@
 
   /* ===== tutorial ===== */
   .lesson{
-    display: grid; grid-template-columns: 220px 1fr; gap: 28px;
+    display: grid; grid-template-columns: 280px 1fr; gap: 28px;
   }
   @media (max-width: 760px){ .lesson{ grid-template-columns: 1fr; } }
   .lesson-list{
@@ -163,31 +163,30 @@
   }
   .lesson-list li:hover{ color: var(--fg); }
   .lesson-list li.current{ color: var(--accent); }
-  .lesson-list li.done .num::before{ content: '✓'; color: var(--green); }
   .lesson-list li .num{ font-variant-numeric: tabular-nums; color: var(--fg-faint); }
   .lesson-list li.current .num{ color: var(--accent); }
   .lesson-list li .check{ color: var(--green); font-size: 11px; }
 
   .lesson-body h2{
     font-family: var(--serif); font-weight: 300; font-style: italic;
-    font-size: 32px; margin: 0 0 4px; color: var(--fg); letter-spacing: -0.01em;
+    font-size: 26px; margin: 0 0 4px; color: var(--fg); letter-spacing: -0.01em;
   }
   .lesson-body .chapter{
     font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint);
-    margin-bottom: 18px;
+    margin-bottom: 10px;
   }
   .lesson-body .chapter b{ color: var(--accent); font-weight: 500; }
-  .lesson-body p{ color: var(--fg); margin: 10px 0 14px; max-width: 64ch; }
+  .lesson-body p{ color: var(--fg); margin: 6px 0 10px; max-width: 64ch; }
   .lesson-body .aside{
     border-left: 2px solid var(--accent-dim); padding: 4px 12px;
-    color: var(--fg-dim); font-size: 13px; margin: 14px 0;
+    color: var(--fg-dim); font-size: 13px; margin: 10px 0;
     background: rgba(245,177,74,0.04);
   }
   .lesson-body .aside b{ color: var(--accent); font-weight: 500; }
 
   .demo-block{
     border: 1px solid var(--rule); border-radius: 4px;
-    padding: 14px; margin: 14px 0; background: var(--bg-2);
+    padding: 14px; margin: 10px 0; background: var(--bg-2);
   }
   .try-line{
     display: flex; gap: 10px; align-items: center; margin-top: 10px;
@@ -203,8 +202,8 @@
   }
 
   .lesson-nav{
-    display: flex; justify-content: space-between; margin-top: 28px;
-    padding-top: 14px; border-top: 1px solid var(--rule); list-style: none;
+    display: flex; justify-content: space-between; margin-top: 16px;
+    padding-top: 12px; border-top: 1px solid var(--rule); list-style: none;
   }
 
   /* ===== playground ===== */
@@ -248,8 +247,8 @@
   .cheat .crow:last-child{ border-bottom: 0; }
   .cheat .crow .desc{ color: var(--fg); }
   .cheat .crow .keys{ color: var(--fg-dim); white-space: nowrap; }
-  .cheat .legend{
-    font-size: 11px; color: var(--fg-faint); margin-top: 18px; text-align: center;
+  #panel-cheatsheet .legend{
+    font-size: 11px; color: var(--fg-faint); margin-top: 1rem; text-align: center;
     letter-spacing: 0.1em; text-transform: uppercase;
   }
 

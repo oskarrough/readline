@@ -260,16 +260,17 @@ window.addEventListener('hashchange', applyRoute);
    ========================================================================= */
 const lessons = [
   {
-    title: 'Why your fingers feel wrong',
+    title: 'The shape of it',
     body: `
-      <p>The keys are GNU <b class="amber">readline</b>'s. It's a library, not a shell feature — bash, psql, gdb, the python REPL, node's old REPL, and a hundred other tools link against it. Learning these once buys you fluency everywhere.</p>
+      <p>Think of it as <em>Emacs for a single line of text</em>.</p>
+      <p>The keys are GNU <b class="amber">readline</b>'s. It's a library, not a shell feature — bash, psql, gdb, the python REPL, node's old REPL, and a hundred other tools link against it. Learning these once buys you fluency everywhere. You're already leaning on it every time you tab-complete a filename or nudge the cursor in a prompt; it's just invisible.</p>
       <p>Default mode is <em>emacs</em>. The mental model is small once you see it:</p>
       <ul class="muted">
         <li><span class="kbd">Ctrl</span> moves and edits <em>by character</em></li>
         <li><span class="kbd">Alt</span> (a.k.a. <span class="kbd">Meta</span>) moves and edits <em>by word</em></li>
         <li>Anything that <em>deletes</em> a meaningful chunk feeds the <b class="amber">killring</b>, which <span class="kbd">Ctrl+Y</span> yanks back</li>
       </ul>
-      <div class="aside">A defection is available — <code>set -o vi</code> in bash, or <code>set editing-mode vi</code> in <code>~/.inputrc</code>. But the emacs keys are the lingua franca, so: forward.</div>
+      <div class="aside">There's a vi mode too — <code>set -o vi</code> in bash, or <code>set editing-mode vi</code> in <code>~/.inputrc</code>. But the emacs keys are the default everywhere, so that's what we'll learn.</div>
     `,
     seed: 'echo hello, readline',
     cursorAt: 'end',
@@ -372,7 +373,8 @@ const lessons = [
     body: `
       <p>The whole table is in the cheatsheet tab. The playground has a live killring you can prod. The challenge tab grades you against specific targets — try it.</p>
       <div class="aside">The best way to internalize these is to <em>refuse to use the arrow keys for a week</em>. You will be slow for two days. Then suddenly faster than you were.</div>
-      <p class="muted">A last note. The keys live in <code>~/.inputrc</code>; <code>bind -p</code> dumps the current map; the manual is <code>man 3 readline</code>. Bend them to your taste.</p>
+      <p>A bit of history: Brian Fox wrote readline in 1988 to make bash POSIX-compliant, and it split into its own library in 1994. Chet Ramey has maintained both bash and readline as a sole, unpaid volunteer ever since — you've been leaning on his work this whole time.</p>
+      <p class="muted">A last note. The keys live in <code>~/.inputrc</code>; edit it, then <span class="kbd">Ctrl+X Ctrl+R</span> reloads it live — no relaunch. <code>bind -p</code> dumps the current map; the manual is <code>man 3 readline</code>. Bend them to your taste.</p>
     `,
     seed: '',
     cursorAt: 'end',
