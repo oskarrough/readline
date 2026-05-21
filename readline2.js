@@ -209,14 +209,51 @@ const panels = {
   challenge: document.getElementById('panel-challenge'),
 };
 let activeTab = 'tutorial';
-tabButtons.forEach(b => b.addEventListener('click', () => {
-  activeTab = b.dataset.tab;
-  tabButtons.forEach(x => x.classList.toggle('active', x === b));
-  Object.entries(panels).forEach(([k,p]) => p.classList.toggle('active', k === activeTab));
+
+function activateTab(name){
+  if (!panels[name]) name = 'tutorial';
+  activeTab = name;
+  tabButtons.forEach(x => x.classList.toggle('active', x.dataset.tab === name));
+  Object.entries(panels).forEach(([k,p]) => p.classList.toggle('active', k === name));
   // focus the right thing
-  if (activeTab === 'playground') document.querySelector('[data-play-term]').focus();
-  if (activeTab === 'challenge')  document.querySelector('[data-chal-term]').focus();
-}));
+  if (name === 'playground') document.querySelector('[data-play-term]').focus();
+  if (name === 'challenge')  document.querySelector('[data-chal-term]').focus();
+}
+
+tabButtons.forEach(b => b.addEventListener('click', () => setRoute(b.dataset.tab)));
+
+/* =========================================================================
+   hash router  —  #tutorial/3 · #playground · #cheatsheet · #challenge/2
+   ========================================================================= */
+function parseHash(){
+  const raw = location.hash.replace(/^#\/?/, '');           // tolerate #foo and #/foo
+  const [tab, stepStr] = raw.split('/');
+  const step = parseInt(stepStr, 10);
+  return { tab: tab || 'tutorial', step: Number.isFinite(step) ? step : null };
+}
+
+// write the URL; the hashchange listener (or the fallback below) applies it
+function setRoute(tab, step){
+  const hash = '#' + tab + (step ? '/' + step : '');
+  if (location.hash === hash) applyRoute();   // no hashchange will fire — apply directly
+  else location.hash = hash;                  // triggers hashchange → applyRoute
+}
+
+// read the URL and move the app to match it
+function applyRoute(){
+  const { tab, step } = parseHash();
+  activateTab(tab);
+  if (tab === 'tutorial' && step != null){
+    const i = Math.min(Math.max(step - 1, 0), lessons.length - 1);
+    if (i !== lessonIdx){ lessonIdx = i; loadLesson(); }
+  }
+  if (tab === 'challenge' && step != null){
+    const i = Math.min(Math.max(step - 1, 0), challenges.length - 1);
+    if (i !== chalState.idx){ chalState.idx = i; loadChallenge(); }
+  }
+}
+
+window.addEventListener('hashchange', applyRoute);
 
 /* =========================================================================
    tutorial
@@ -242,7 +279,7 @@ const lessons = [
     title: 'The endpoints',
     body: `
       <p>Two keys, used constantly. <span class="kbd amber">Ctrl+A</span> snaps the caret to the start of the line. <span class="kbd amber">Ctrl+E</span> snaps it to the end.</p>
-      <p>Mnemonic: <em>A</em> for the alpha of the line, <em>E</em> for the end. Easy.</p>
+      <div class="aside">Mnemonic: <em>A</em> for the alpha of the line, <em>E</em> for the end. Easy.</div>
     `,
     seed: 'git commit -m "the bug is finally dead"',
     cursorAt: 'middle',
@@ -256,7 +293,7 @@ const lessons = [
     `,
     seed: 'cat /etc/hosts',
     cursorAt: 'middle',
-    try: { keys: ['Control+b', 'Control+f', 'Control+d'], kind: 'any', goalLabel: 'try Ctrl+B, Ctrl+F, Ctrl+D' },
+    try: { keys: ['Control+b', 'Control+f', 'Control+d'], kind: 'any', goalLabel: 'Ctrl+B, Ctrl+F, Ctrl+D' },
   },
   {
     title: 'Word steps — meet Meta',
@@ -276,7 +313,7 @@ const lessons = [
       <p><span class="kbd amber">Ctrl+W</span> kills the word behind the cursor (whitespace boundary — handy for paths).<br>
       <span class="kbd amber">Alt+Backspace</span> kills the word behind the cursor (word-character boundary — more surgical).<br>
       <span class="kbd amber">Alt+D</span> kills the word in <em>front</em> of the cursor.</p>
-      <p>Watch the killring panel update as you try these. Successive kills in a row append to a single entry — that's intentional.</p>
+      <div class="aside">Watch the killring panel update as you try these. Successive kills in a row append to a single entry — that's intentional.</div>
     `,
     seed: 'docker run --rm -it ubuntu:22.04 bash',
     cursorAt: 'end',
@@ -315,7 +352,7 @@ const lessons = [
     `,
     seed: 'teh quick brown fox',
     cursorAt: 'middle',
-    try: { keys: ['Control+t', 'Alt+u', 'Alt+l', 'Alt+c'], kind: 'any', goalLabel: 'try C-t, M-u, M-l, M-c' },
+    try: { keys: ['Control+t', 'Alt+u', 'Alt+l', 'Alt+c'], kind: 'any', goalLabel: 'C-t, M-u, M-l, M-c' },
   },
   {
     title: 'History, beyond the up arrow',
@@ -334,7 +371,7 @@ const lessons = [
     title: 'You\'re done — what to do now',
     body: `
       <p>The whole table is in the cheatsheet tab. The playground has a live killring you can prod. The challenge tab grades you against specific targets — try it.</p>
-      <p>The best way to internalize these is to <em>refuse to use the arrow keys for a week</em>. You will be slow for two days. Then suddenly faster than you were.</p>
+      <div class="aside">The best way to internalize these is to <em>refuse to use the arrow keys for a week</em>. You will be slow for two days. Then suddenly faster than you were.</div>
       <p class="muted">A last note. The keys live in <code>~/.inputrc</code>; <code>bind -p</code> dumps the current map; the manual is <code>man 3 readline</code>. Bend them to your taste.</p>
     `,
     seed: '',
@@ -364,7 +401,7 @@ function buildLessonIndex(){
     const li = document.createElement('li');
     li.dataset.idx = i;
     li.innerHTML = `<span class="num">${String(i+1).padStart(2,'0')}</span><span>${l.title}</span><span class="check"></span>`;
-    li.addEventListener('click', () => { lessonIdx = i; loadLesson(); });
+    li.addEventListener('click', () => setRoute('tutorial', i+1));
     lessonIndexEl.appendChild(li);
   });
   lessonTotalEl.textContent = lessons.length;
@@ -453,10 +490,10 @@ function normalizeTag(s){
 }
 
 document.getElementById('lesson-prev').addEventListener('click', () => {
-  if (lessonIdx > 0){ lessonIdx--; loadLesson(); }
+  if (lessonIdx > 0) setRoute('tutorial', lessonIdx);      // lessonIdx is 0-based → prev = lessonIdx
 });
 document.getElementById('lesson-next').addEventListener('click', () => {
-  if (lessonIdx < lessons.length-1){ lessonIdx++; loadLesson(); }
+  if (lessonIdx < lessons.length-1) setRoute('tutorial', lessonIdx+2);
   else { lessonDone[lessonIdx] = true; updateLessonIndex(); }
 });
 
@@ -477,7 +514,7 @@ document.addEventListener('keydown', e => {
     const L = lessons[lessonIdx];
     if (L.try.kind !== 'none' && lessonKeyMatches(L, e)){
       lessonDone[lessonIdx] = true;
-      lessonStatusEl.textContent = '✓ done — try next';
+      lessonStatusEl.textContent = '✓ done';
       lessonStatusEl.className = 'green';
       updateLessonIndex();
     }
@@ -695,8 +732,7 @@ function checkChallenge(){
     : '✓ correct — though there is a more direct key. moving on in 1.4s.';
 
   setTimeout(() => {
-    chalState.idx = (chalState.idx + 1) % challenges.length;
-    loadChallenge();
+    setRoute('challenge', (chalState.idx + 1) % challenges.length + 1);
   }, 1400);
 }
 
@@ -716,12 +752,11 @@ document.addEventListener('keydown', e => {
 });
 
 document.getElementById('chal-skip').addEventListener('click', () => {
-  chalState.idx = (chalState.idx + 1) % challenges.length;
-  loadChallenge();
+  setRoute('challenge', (chalState.idx + 1) % challenges.length + 1);
 });
 document.getElementById('chal-reset-round').addEventListener('click', loadChallenge);
 document.getElementById('chal-restart').addEventListener('click', () => {
-  chalState.idx = 0; chalState.score = 0; loadChallenge();
+  chalState.idx = 0; chalState.score = 0; loadChallenge(); setRoute('challenge', 1);
 });
 document.getElementById('chal-hint').addEventListener('click', () => {
   const C = challenges[chalState.idx];
@@ -730,6 +765,9 @@ document.getElementById('chal-hint').addEventListener('click', () => {
 });
 
 loadChallenge();
+
+/* honor a deep-link hash now that every panel has been built */
+applyRoute();
 
 /* =========================================================================
    prevent the browser from doing something unkind with our keys

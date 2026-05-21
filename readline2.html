@@ -13,60 +13,58 @@
 <div class="wrap">
 
   <header class="masthead">
-    <div class="glyph">R<span style="color: var(--fg)">L</span></div>
+    <div class="glyph">R<span class="lit">L</span></div>
     <div>
       <h1>GNU Readline · emacs keymap</h1>
-      <div class="sub">a small, opinionated trainer for the keys you never learned</div>
+      <p class="sub">a small, opinionated trainer for the keys you never learned</p>
     </div>
-    <div class="meta">
+    <p class="meta">
       session · <b id="session-count">0</b> moves<br>
       killring · <b id="kr-count">0</b>
-    </div>
+    </p>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button data-tab="tutorial" class="active">01 · Tutorial</button>
-    <button data-tab="playground">02 · Playground</button>
-    <button data-tab="cheatsheet">03 · Cheatsheet</button>
-    <button data-tab="challenge">04 · Challenge</button>
-    <div class="spacer"></div>
-    <div class="hint">click the prompt, then type</div>
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" data-tab="tutorial" class="active">01 · Tutorial</button>
+    <button type="button" data-tab="playground">02 · Playground</button>
+    <button type="button" data-tab="cheatsheet">03 · Cheatsheet</button>
+    <button type="button" data-tab="challenge">04 · Challenge</button>
+    <p class="hint">click the prompt, then type</p>
   </nav>
 
   <!-- ===== TUTORIAL ===== -->
   <section class="panel active" id="panel-tutorial">
     <div class="lesson">
       <aside class="lesson-list">
-        <div class="tiny" style="margin-bottom:8px;">curriculum</div>
+        <p class="tiny">curriculum</p>
         <ol id="lesson-index"></ol>
-        <div class="progress" style="margin-top:14px;"><span id="lesson-progress"></span></div>
-        <div class="tiny" style="margin-top:8px; text-align:right;" id="lesson-progress-text">0 / 0</div>
+        <div class="progress"><span id="lesson-progress"></span></div>
+        <p class="tiny progress-text" id="lesson-progress-text">0 / 0</p>
       </aside>
-      <div class="lesson-body">
-        <div class="chapter" id="lesson-chapter">Lesson <b>1</b> of <b id="lesson-total">1</b></div>
+      <article class="lesson-body">
+        <p class="chapter" id="lesson-chapter">Lesson <b>1</b> of <b id="lesson-total">1</b></p>
         <h2 id="lesson-title">…</h2>
         <div id="lesson-content"></div>
+      </article>
+    </div>
 
-        <div class="demo-block" id="lesson-demo">
-          <div class="label" id="lesson-demo-label">live demo · click and try</div>
-          <div class="term" data-tut-term>
-            <div class="ps1">
-              <span class="user">claude</span><span class="at">@</span><span class="host">readline</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span><span data-before></span><span class="caret" data-caret>&nbsp;</span><span data-after></span>
-            </div>
-          </div>
-          <div class="try-line">
-            <span class="tiny">try →</span>
-            <span id="lesson-try-keys"></span>
-            <span id="lesson-status" class="amber"></span>
-          </div>
-        </div>
-
-        <div class="lesson-nav">
-          <button class="btn" id="lesson-prev">← previous</button>
-          <button class="btn primary" id="lesson-next">next →</button>
+    <section class="demo-block" id="lesson-demo" aria-label="Live demo">
+      <div class="term" data-tut-term>
+        <div class="ps1">
+          <span class="user">claude</span><span class="at">@</span><span class="host">readline</span><span class="colon">:</span><span class="path">~</span><span class="dollar">$</span><span data-before></span><span class="caret" data-caret>&nbsp;</span><span data-after></span>
         </div>
       </div>
-    </div>
+      <p class="try-line">
+        <span class="tiny">try →</span>
+        <span id="lesson-try-keys"></span>
+        <span id="lesson-status" class="amber"></span>
+      </p>
+    </section>
+
+    <menu class="lesson-nav">
+      <li><button type="button" class="btn" id="lesson-prev">← previous</button></li>
+      <li><button type="button" class="btn primary" id="lesson-next">next →</button></li>
+    </menu>
   </section>
 
   <!-- ===== PLAYGROUND ===== -->
@@ -76,40 +74,39 @@
         <span class="user">claude</span><span class="at">@</span><span class="host">readline</span><span class="colon">:</span><span class="path">~/projects</span><span class="dollar">$</span><span data-before></span><span class="caret" data-caret>&nbsp;</span><span data-after></span>
       </div>
     </div>
-    <div class="play-toolbar">
-      <button class="btn" id="play-focus">Focus prompt</button>
-      <button class="btn" id="play-seed">Seed sample text</button>
-      <button class="btn" id="play-clear">Clear</button>
-      <div style="flex:1"></div>
-      <div class="last-key" id="play-last-key">press a key &hellip;</div>
-    </div>
+    <menu class="play-toolbar">
+      <li><button type="button" class="btn" id="play-focus">Focus prompt</button></li>
+      <li><button type="button" class="btn" id="play-seed">Seed sample text</button></li>
+      <li><button type="button" class="btn" id="play-clear">Clear</button></li>
+      <li class="last-key" id="play-last-key">press a key &hellip;</li>
+    </menu>
 
-    <div class="killring">
-      <h4>killring · <span class="faint" style="font-weight:400; letter-spacing:0;">most recent at top, <span class="kbd">Ctrl+Y</span> yanks back</span></h4>
+    <section class="killring">
+      <h4>killring · <span class="faint">most recent at top, <span class="kbd">Ctrl+Y</span> yanks back</span></h4>
       <div id="play-killring" class="empty">empty</div>
-    </div>
+    </section>
 
-    <div class="aside" style="margin-top:18px; border-left: 2px solid var(--accent-dim); padding: 6px 14px; font-size: 12px; color: var(--fg-dim); background: rgba(245,177,74,0.04);">
+    <aside class="note">
       this is a simulation. real readline also supports incremental history search
       <span class="kbd amber">Ctrl+R</span>, undo <span class="kbd amber">Ctrl+_</span>, and a great deal else — see the cheatsheet.
-    </div>
+    </aside>
   </section>
 
   <!-- ===== CHEATSHEET ===== -->
   <section class="panel" id="panel-cheatsheet">
     <div class="cheat" id="cheat-grid"></div>
-    <div class="legend">
+    <p class="legend">
       <span class="kbd">C-x</span> means Ctrl+x &nbsp;·&nbsp; <span class="kbd">M-x</span> means Alt+x (or Esc, then x)
-    </div>
+    </p>
   </section>
 
   <!-- ===== CHALLENGE ===== -->
   <section class="panel" id="panel-challenge">
-    <div class="chal-head">
-      <div class="chal-title" id="chal-title">—</div>
-      <div class="chal-score">round <b id="chal-idx">1</b> / <b id="chal-total">1</b> &nbsp;·&nbsp; score <b id="chal-score">0</b></div>
-    </div>
-    <div class="chal-instr" id="chal-instr">—</div>
+    <header class="chal-head">
+      <h2 class="chal-title" id="chal-title">—</h2>
+      <p class="chal-score">round <b id="chal-idx">1</b> / <b id="chal-total">1</b> &nbsp;·&nbsp; score <b id="chal-score">0</b></p>
+    </header>
+    <p class="chal-instr" id="chal-instr">—</p>
 
     <div class="term" data-chal-term tabindex="0">
       <div class="ps1">
@@ -117,19 +114,18 @@
       </div>
     </div>
 
-    <div class="chal-target">
+    <p class="chal-target">
       <span class="lbl">target</span>
       <code id="chal-target-text">—</code>
-    </div>
+    </p>
 
-    <div class="row" style="margin-top:14px;">
-      <button class="btn" id="chal-hint">Hint</button>
-      <button class="btn" id="chal-reset-round">Reset line</button>
-      <button class="btn" id="chal-skip">Skip →</button>
-      <div style="flex:1"></div>
-      <button class="btn" id="chal-restart">Restart series</button>
-    </div>
-    <div class="chal-feedback" id="chal-feedback"></div>
+    <menu class="chal-actions">
+      <li><button type="button" class="btn" id="chal-hint">Hint</button></li>
+      <li><button type="button" class="btn" id="chal-reset-round">Reset line</button></li>
+      <li><button type="button" class="btn" id="chal-skip">Skip →</button></li>
+      <li class="end"><button type="button" class="btn" id="chal-restart">Restart series</button></li>
+    </menu>
+    <p class="chal-feedback" id="chal-feedback"></p>
   </section>
 
   <footer class="colophon">
